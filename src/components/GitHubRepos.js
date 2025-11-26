@@ -86,13 +86,39 @@ export default function GitHubRepos() {
                                 <div className="github__item-header">
                                     <strong className="github__repo-name">{repo.name}</strong>
                                     {repo.language && (
-                                        <span className="github__language">{repo.language}</span>
+                                        <div className="github__badges">
+                                            {repo.archived && <span className="github__archived-badge">Arquivado</span>}
+                                            <span className="github__language">{repo.language}</span>
+                                        </div>
                                     )}
                                 </div>
 
                                 {repo.description && (
                                     <p className="github__description">{repo.description}</p>
                                 )}
+
+                                {repo.topics && repo.topics.length > 0 && (
+                                    <div className="github__topics">
+                                        {repo.topics.map((topic) => (
+                                            <span key={topic} className="github__topic">{topic}</span>
+                                        ))}
+                                    </div>
+                                )}
+
+                                <div className="github__item-details">
+                                    <span>⭐ {repo.stargazers_count}</span>
+                                    <span>{repo.forks_count} Forks</span>
+                                    {repo.license && (
+                                        <span className="github__license">
+                                            ©️ {repo.license.name}
+                                        </span>
+                                    )}
+                                    {repo.pushed_at && (
+                                        <span>
+                                            Último commit: {new Date(repo.pushed_at).toLocaleDateString('pt-BR')}
+                                        </span>
+                                    )}
+                                </div>
 
                                 <a
                                     href={repo.html_url}
